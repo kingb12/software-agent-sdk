@@ -43,6 +43,8 @@ REASONING_EFFORT_PATTERNS: list[str] = [
     "gemini-2.5-pro",
     # OpenAI GPT-5 family (includes mini variants)
     "gpt-5",
+    # OpenAI GPT-6 family (e.g. gpt-6-luna)
+    "gpt-6",
     # Anthropic Opus 4.5
     "claude-opus-4-5",
 ]
@@ -92,6 +94,9 @@ SUPPORTS_STOP_WORDS_FALSE_PATTERNS: list[str] = [
 RESPONSES_API_PATTERNS: list[str] = [
     # OpenAI GPT-5 family (includes mini variants)
     "gpt-5",
+    # OpenAI GPT-6 family: rejects function tools on Chat Completions unless
+    # reasoning is disabled, so it must go through the Responses API
+    "gpt-6",
     # OpenAI Codex (uses Responses API)
     "codex-mini-latest",
 ]
