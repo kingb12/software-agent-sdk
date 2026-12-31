@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from typing import Any
 
+import pytest
+
 from openhands.sdk.llm.options.chat_options import select_chat_options
 
 
@@ -100,8 +102,12 @@ def test_extra_body_is_forwarded():
     assert out.get("extra_body") == {"x": 1}
 
 
-def test_haiku_5_5_uses_adaptive_thinking_and_strips_temp_top_p():
-    llm = DummyLLM(model="anthropic/claude-haiku-5-5", extended_thinking_budget=200_000)
+@pytest.mark.parametrize(
+    "model",
+    ["claude-haiku-5-5", "claude-sonnet-5", "claude-sonnet-5-6", "claude-opus-5-6"],
+)
+def test_claude_5_uses_adaptive_thinking_and_strips_temp_top_p(model):
+    llm = DummyLLM(model=f"anthropic/{model}", extended_thinking_budget=200_000)
     out = select_chat_options(llm, user_kwargs={}, has_tools=True)
 
     assert out["thinking"] == {"type": "adaptive"}
@@ -110,8 +116,11 @@ def test_haiku_5_5_uses_adaptive_thinking_and_strips_temp_top_p():
     assert "reasoning_effort" not in out
 
 
-def test_haiku_4_5_is_not_adaptive():
-    llm = DummyLLM(model="claude-haiku-4-5-20251001", extended_thinking_budget=2_000)
+@pytest.mark.parametrize(
+    "model", ["claude-haiku-4-5-20251001", "claude-sonnet-4-5-20250929"]
+)
+def test_claude_4_5_is_not_adaptive(model):
+    llm = DummyLLM(model=model, extended_thinking_budget=2_000)
     out = select_chat_options(llm, user_kwargs={}, has_tools=True)
 
     assert out["thinking"] == {"type": "enabled", "budget_tokens": 2_000}

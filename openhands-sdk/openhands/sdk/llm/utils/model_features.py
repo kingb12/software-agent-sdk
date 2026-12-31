@@ -61,7 +61,11 @@ EXTENDED_THINKING_PATTERNS: list[str] = [
 # Models that decide for themselves how much to think. They reject temperature,
 # top_p and a thinking budget.
 ADAPTIVE_THINKING_PATTERNS: list[str] = [
-    "claude-haiku-5-5",
+    # Anthropic Claude 5 family
+    "claude-haiku-5",
+    "claude-sonnet-5",
+    "claude-opus-5",
+    "claude-fable-5",
 ]
 
 PROMPT_CACHE_PATTERNS: list[str] = [
@@ -75,8 +79,12 @@ PROMPT_CACHE_PATTERNS: list[str] = [
     "claude-opus-4",
     # Anthropic Haiku 4.5 variants (dash only; official IDs use hyphens)
     "claude-haiku-4-5",
-    "claude-haiku-5-5",
     "claude-opus-4-5",
+    # Anthropic Claude 5 family
+    "claude-haiku-5",
+    "claude-sonnet-5",
+    "claude-opus-5",
+    "claude-fable-5",
 ]
 
 # Models that support a top-level prompt_cache_retention parameter
