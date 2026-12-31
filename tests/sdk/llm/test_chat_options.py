@@ -98,3 +98,20 @@ def test_extra_body_is_forwarded():
     out = select_chat_options(llm, user_kwargs={}, has_tools=True)
 
     assert out.get("extra_body") == {"x": 1}
+
+
+def test_haiku_5_5_uses_adaptive_thinking_and_strips_temp_top_p():
+    llm = DummyLLM(model="anthropic/claude-haiku-5-5", extended_thinking_budget=200_000)
+    out = select_chat_options(llm, user_kwargs={}, has_tools=True)
+
+    assert out["thinking"] == {"type": "adaptive"}
+    assert "temperature" not in out
+    assert "top_p" not in out
+    assert "reasoning_effort" not in out
+
+
+def test_haiku_4_5_is_not_adaptive():
+    llm = DummyLLM(model="claude-haiku-4-5-20251001", extended_thinking_budget=2_000)
+    out = select_chat_options(llm, user_kwargs={}, has_tools=True)
+
+    assert out["thinking"] == {"type": "enabled", "budget_tokens": 2_000}

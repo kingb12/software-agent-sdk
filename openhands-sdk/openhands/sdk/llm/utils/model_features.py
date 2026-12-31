@@ -19,6 +19,7 @@ def model_matches(model: str, patterns: list[str]) -> bool:
 class ModelFeatures:
     supports_reasoning_effort: bool
     supports_extended_thinking: bool
+    supports_adaptive_thinking: bool
     supports_prompt_cache: bool
     supports_stop_words: bool
     supports_responses_api: bool
@@ -57,6 +58,12 @@ EXTENDED_THINKING_PATTERNS: list[str] = [
     "claude-haiku-4-5",
 ]
 
+# Models that decide for themselves how much to think. They reject temperature,
+# top_p and a thinking budget.
+ADAPTIVE_THINKING_PATTERNS: list[str] = [
+    "claude-haiku-5-5",
+]
+
 PROMPT_CACHE_PATTERNS: list[str] = [
     "claude-3-7-sonnet",
     "claude-sonnet-3-7-latest",
@@ -68,6 +75,7 @@ PROMPT_CACHE_PATTERNS: list[str] = [
     "claude-opus-4",
     # Anthropic Haiku 4.5 variants (dash only; official IDs use hyphens)
     "claude-haiku-4-5",
+    "claude-haiku-5-5",
     "claude-opus-4-5",
 ]
 
@@ -125,6 +133,7 @@ def get_features(model: str) -> ModelFeatures:
     return ModelFeatures(
         supports_reasoning_effort=model_matches(model, REASONING_EFFORT_PATTERNS),
         supports_extended_thinking=model_matches(model, EXTENDED_THINKING_PATTERNS),
+        supports_adaptive_thinking=model_matches(model, ADAPTIVE_THINKING_PATTERNS),
         supports_prompt_cache=model_matches(model, PROMPT_CACHE_PATTERNS),
         supports_stop_words=not model_matches(
             model, SUPPORTS_STOP_WORDS_FALSE_PATTERNS

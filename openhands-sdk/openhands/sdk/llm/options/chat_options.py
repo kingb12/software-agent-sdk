@@ -68,6 +68,11 @@ def select_chat_options(
         out.pop("temperature", None)
         out.pop("top_p", None)
 
+    if get_features(llm.model).supports_adaptive_thinking:
+        out["thinking"] = {"type": "adaptive"}
+        out.pop("temperature", None)
+        out.pop("top_p", None)
+
     # Mistral / Gemini safety
     if llm.safety_settings:
         ml = llm.model.lower()
