@@ -133,6 +133,7 @@ FORCE_STRING_SERIALIZER_PATTERNS: list[str] = [
 # in the message input
 SEND_REASONING_CONTENT_PATTERNS: list[str] = [
     "kimi-k2-thinking",
+    "deepseek-v4",  # with tools, its API wants the reasoning of every earlier turn
 ]
 
 
